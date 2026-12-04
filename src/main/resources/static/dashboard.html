@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123d36">
+    <title>대시보드 · StockFlow</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/auth.css">
+    <link rel="stylesheet" href="/assets/products.css">
+    <link rel="stylesheet" href="/assets/dashboard.css">
+    <script src="/assets/dashboard.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#page-heading">대시보드로 바로가기</a>
+<div class="workspace">
+    <aside class="sidebar" aria-label="워크스페이스 메뉴">
+        <a class="brand" href="/dashboard.html" aria-label="StockFlow 대시보드">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 10 16 3l12 7v13l-12 7-12-7V10Z" stroke="currentColor" stroke-width="2"/><path d="m4 10 12 7 12-7M16 17v13M10 6l12 7" stroke="currentColor" stroke-width="2"/></svg>StockFlow<span class="brand-dot">.</span>
+        </a>
+        <p class="menu-label">WORKSPACE</p>
+        <nav><a class="nav-item" href="/dashboard.html" aria-current="page"><span aria-hidden="true">◫</span>대시보드</a><a class="nav-item" href="/products.html"><span aria-hidden="true">▦</span>상품 목록</a></nav>
+        <div class="sidebar-footer"><span class="sidebar-dot"></span>Make every movement count.</div>
+    </aside>
+    <div class="workspace-body">
+        <header class="workspace-header"><p class="breadcrumb">워크스페이스 <span>/</span> 대시보드</p><a class="account-link" href="/" aria-label="내 계정"><span id="account-name">내 계정</span><span id="account-role" class="account-role"></span></a></header>
+        <main class="products-main">
+            <div class="page-title-row"><div><p class="section-eyebrow">WORKSPACE OVERVIEW</p><h1 id="page-heading">재고의 흐름을, 한눈에<span>.</span></h1><p class="page-description">지금의 재고 현황과 최근 입출고를 확인하세요.</p></div><div class="page-actions"><a class="primary-button compact-button" href="/products.html">상품 목록 보기 ↗</a><button id="refresh-button" class="outline-button" type="button" disabled>↻ 새로고침</button></div></div>
+            <div id="dashboard-state" class="inventory-panel list-state" role="status" aria-live="polite"><span class="state-icon" aria-hidden="true">◇</span><h2 id="state-heading">대시보드를 불러오는 중이에요.</h2><p id="state-description">잠시만 기다려 주세요.</p><button id="retry-button" class="outline-button" type="button" hidden>다시 시도</button><a id="login-link" class="state-login-link" href="/" hidden>로그인하러 가기 ↗</a></div>
+            <div id="dashboard-content" aria-busy="true" hidden>
+                <dl class="dashboard-metrics" aria-label="현재 재고 요약">
+                    <div class="metric-card"><dt>전체 상품 수 <span aria-hidden="true">▦</span></dt><dd><div class="metric-value"><strong id="total-products"></strong><span>종</span></div><p>등록된 모든 상품</p></dd></div>
+                    <div class="metric-card metric-alert"><dt>품절 상품 수 <span aria-hidden="true">◇</span></dt><dd><div class="metric-value"><strong id="out-of-stock"></strong><span>종</span></div><p>현재 재고가 0개인 상품</p></dd></div>
+                    <div class="metric-card"><dt>총 재고 수량 <span aria-hidden="true">▤</span></dt><dd><div class="metric-value"><strong id="total-stock"></strong><span>개</span></div><p>모든 상품의 현재 재고 합계</p></dd></div>
+                </dl>
+                <p id="dashboard-updated" class="dashboard-updated"></p>
+                <section class="inventory-panel" aria-labelledby="recent-heading"><div class="inventory-toolbar"><div><h2 id="recent-heading">최근 입고·출고</h2><p class="history-caption">최신 기록 10건 · 한국 시간 기준</p></div><span class="sort-label">상품명을 누르면 상세로 이동합니다</span></div>
+                    <div id="recent-empty" class="list-state" hidden><span class="state-icon" aria-hidden="true">◇</span><h3>최근 입출고 내역이 없습니다.</h3><p>상품의 입고·출고를 처리하면 이곳에서 확인할 수 있어요.</p></div>
+                    <div id="recent-table-wrap" hidden><table class="product-table dashboard-table"><caption class="sr-only">최근 입출고 상품명, 처리 구분, 수량, 변경 전후 재고와 처리 일시</caption><thead><tr><th scope="col">상품명</th><th scope="col">구분</th><th scope="col" class="numeric">처리 수량</th><th scope="col" class="numeric">변경 전 → 후</th><th scope="col">처리 일시</th></tr></thead><tbody id="recent-rows"></tbody></table></div>
+                </section>
+            </div>
+            <noscript><p class="notice">대시보드를 확인하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+            <footer class="workspace-footer"><span>STOCKFLOW</span><span>재고의 흐름을, 한눈에.</span></footer>
+        </main>
+    </div>
+</div>
+</body>
+</html>

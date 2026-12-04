@@ -1,0 +1,105 @@
+name: stockflow-prod
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  app:
+    image: ${STOCKFLOW_IMAGE:-stockflow:local}
+    build: .
+    restart: unless-stopped
+    init: true
+    mem_limit: 768m
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      STOCKFLOW_DB_PASSWORD: ${STOCKFLOW_DB_PASSWORD:?Set STOCKFLOW_DB_PASSWORD}
+      STOCKFLOW_ELASTIC_PASSWORD: ${STOCKFLOW_ELASTIC_PASSWORD:?Set STOCKFLOW_ELASTIC_PASSWORD}
+      STOCKFLOW_BOOTSTRAP_ADMIN_ENABLED: ${STOCKFLOW_BOOTSTRAP_ADMIN_ENABLED:-false}
+      STOCKFLOW_BOOTSTRAP_ADMIN_EMAIL: ${STOCKFLOW_BOOTSTRAP_ADMIN_EMAIL:-}
+      STOCKFLOW_BOOTSTRAP_ADMIN_PASSWORD: ${STOCKFLOW_BOOTSTRAP_ADMIN_PASSWORD:-}
+      STOCKFLOW_BOOTSTRAP_ADMIN_NAME: ${STOCKFLOW_BOOTSTRAP_ADMIN_NAME:-초기 관리자}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    networks: [edge, data]
+    logging: *logging
+
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: stockflow
+      POSTGRES_USER: stockflow
+      POSTGRES_PASSWORD: ${STOCKFLOW_DB_PASSWORD:?Set STOCKFLOW_DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U stockflow -d stockflow']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [data]
+    logging: *logging
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.4.8
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      ELASTIC_PASSWORD: ${STOCKFLOW_ELASTIC_PASSWORD:?Set STOCKFLOW_ELASTIC_PASSWORD}
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS -u elastic:$$ELASTIC_PASSWORD http://localhost:9200/_cluster/health?wait_for_status=yellow >/dev/null']
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+    networks: [data]
+    logging: *logging
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      STOCKFLOW_DOMAIN: ${STOCKFLOW_DOMAIN:?Set STOCKFLOW_DOMAIN}
+      STOCKFLOW_ACME_EMAIL: ${STOCKFLOW_ACME_EMAIL:?Set STOCKFLOW_ACME_EMAIL}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [edge]
+    logging: *logging
+
+networks:
+  edge:
+  data:
+    internal: true
+
+volumes:
+  postgres_data:
+  elasticsearch_data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123d36">
+    <title>상품 수정 · StockFlow</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/auth.css">
+    <link rel="stylesheet" href="/assets/products.css">
+    <script src="/assets/product-edit.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#page-heading">상품 수정으로 바로가기</a>
+<div class="workspace">
+    <aside class="sidebar" aria-label="워크스페이스 메뉴">
+        <a class="brand" href="/products.html" aria-label="StockFlow 상품 목록">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 10 16 3l12 7v13l-12 7-12-7V10Z" stroke="currentColor" stroke-width="2"/><path d="m4 10 12 7 12-7M16 17v13M10 6l12 7" stroke="currentColor" stroke-width="2"/></svg>StockFlow<span class="brand-dot">.</span>
+        </a>
+        <p class="menu-label">WORKSPACE</p>
+        <nav><a class="nav-item" href="/dashboard.html"><span aria-hidden="true">◫</span>대시보드</a><a class="nav-item" href="/products.html" aria-current="true"><span aria-hidden="true">▦</span>상품 목록</a></nav>
+        <div class="sidebar-footer"><span class="sidebar-dot"></span>Make every movement count.</div>
+    </aside>
+    <div class="workspace-body">
+        <header class="workspace-header">
+            <p class="breadcrumb"><a href="/products.html">상품 목록</a><span>/</span>상품 수정</p>
+            <a class="account-link" href="/" aria-label="내 계정"><span id="account-name">내 계정</span><span id="account-role" class="account-role"></span></a>
+        </header>
+        <main class="products-main">
+            <div class="page-title-row">
+                <div><p class="section-eyebrow">EDIT PRODUCT</p><h1 id="page-heading">상품 수정<span>.</span></h1><p class="page-description">상품명과 판매가를 최신 정보로 관리하세요.</p></div>
+                <a id="back-link" class="outline-button back-link" href="/products.html">← 상품 상세로</a>
+            </div>
+            <section class="inventory-panel create-panel edit-panel" aria-labelledby="edit-heading" aria-busy="true">
+                <div class="inventory-toolbar"><h2 id="edit-heading">상품 기본 정보 수정</h2><span class="account-role">관리자 전용</span></div>
+                <div id="edit-state" class="list-state" role="status" aria-live="polite">
+                    <span class="state-icon" aria-hidden="true">◇</span><h3 id="state-heading">상품 정보를 불러오는 중이에요.</h3><p id="state-description">잠시만 기다려 주세요.</p>
+                    <button id="retry-button" class="outline-button" type="button" hidden>다시 확인</button>
+                    <a id="login-link" class="state-login-link" href="/" hidden>로그인하러 가기 ↗</a>
+                    <a id="result-link" class="state-login-link" href="/products.html" hidden>상품 상세 확인하기 ↗</a>
+                </div>
+                <form id="edit-form" class="product-form" novalidate hidden>
+                    <fieldset id="edit-fields" disabled>
+                        <legend class="sr-only">수정할 상품 정보</legend>
+                        <p id="product-id" class="detail-id"></p>
+                        <div class="form-field"><label for="name">상품명</label><input id="name" name="name" type="text" required maxlength="100" aria-describedby="name-hint"><p id="name-hint" class="field-hint">앞뒤 공백을 제외하고 1~100자</p></div>
+                        <div class="form-field"><label for="price">판매가 (원)</label><input id="price" name="price" type="text" inputmode="numeric" required maxlength="19" aria-describedby="price-hint"><p id="price-hint" class="field-hint">0 이상의 정수 · 쉼표 없이 입력</p></div>
+                        <p class="create-note">재고 수량은 별도의 입출고 기능에서 관리합니다. 상품명과 판매가를 저장해도 재고 수량과 재고 이력은 유지됩니다.</p>
+                        <p id="edit-notice" class="notice" role="alert" hidden></p>
+                        <div class="form-actions"><a id="cancel-link" class="outline-button back-link" href="/products.html">취소</a><button id="save-button" class="primary-button compact-button" type="submit">변경사항 저장</button></div>
+                    </fieldset>
+                </form>
+                <div id="edit-success" class="create-success" hidden>
+                    <span class="success-mark" aria-hidden="true">✓</span><h3 id="success-heading" tabindex="-1">상품 정보를 수정했습니다.</h3><p id="success-description"></p>
+                    <div class="success-actions"><a id="detail-link" class="primary-button compact-button" href="/products.html">수정한 상품 보기 ↗</a></div>
+                </div>
+            </section>
+            <noscript><p class="notice">상품을 수정하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+            <footer class="workspace-footer"><span>STOCKFLOW</span><span>재고의 흐름을, 한눈에.</span></footer>
+        </main>
+    </div>
+</div>
+</body>
+</html>

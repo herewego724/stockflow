@@ -1,0 +1,28 @@
+# Run together with compose.prod.yaml under the separate stockflow-demo project.
+services:
+  app:
+    restart: "no"
+  postgres:
+    restart: "no"
+  elasticsearch:
+    restart: "no"
+  proxy:
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:18080:80"
+    volumes:
+      - ./deploy/Caddyfile.demo:/etc/caddy/Caddyfile:ro
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [public]
+    restart: "no"
+    command: [tunnel, --no-autoupdate, --protocol, http2, --url, "http://proxy:80"]
+    depends_on:
+      proxy:
+        condition: service_started
+    networks: [edge]
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

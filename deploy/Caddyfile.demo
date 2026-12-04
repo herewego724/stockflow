@@ -1,0 +1,19 @@
+{
+    admin off
+    auto_https off
+}
+
+:80 {
+    @plain header X-Forwarded-Proto http
+    redir @plain https://{host}{uri} 308
+    encode zstd gzip
+    request_body {
+        max_size 1MB
+    }
+    header -Server
+    reverse_proxy app:8080 {
+        header_up -Forwarded
+        # The public demo is HTTPS at the tunnel provider; the origin is internal HTTP.
+        header_up X-Forwarded-Proto https
+    }
+}

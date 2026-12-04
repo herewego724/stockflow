@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123d36">
+    <title>상품 상세 · StockFlow</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/auth.css">
+    <link rel="stylesheet" href="/assets/products.css">
+    <script src="/assets/stock-history.js" defer></script>
+    <script src="/assets/stock-change.js" defer></script>
+    <script src="/assets/product.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#page-heading">상품 상세로 바로가기</a>
+<div class="workspace">
+    <aside class="sidebar" aria-label="워크스페이스 메뉴">
+        <a class="brand" href="/products.html" aria-label="StockFlow 상품 목록">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M4 10 16 3l12 7v13l-12 7-12-7V10Z" stroke="currentColor" stroke-width="2"/>
+                <path d="m4 10 12 7 12-7M16 17v13M10 6l12 7" stroke="currentColor" stroke-width="2"/>
+            </svg>StockFlow<span class="brand-dot">.</span>
+        </a>
+        <p class="menu-label">WORKSPACE</p>
+        <nav><a class="nav-item" href="/dashboard.html"><span aria-hidden="true">◫</span>대시보드</a><a class="nav-item" href="/products.html" aria-current="true"><span aria-hidden="true">▦</span>상품 목록</a></nav>
+        <div class="sidebar-footer"><span class="sidebar-dot"></span>Make every movement count.</div>
+    </aside>
+    <div class="workspace-body">
+        <header class="workspace-header">
+            <p class="breadcrumb"><a href="/products.html">상품 목록</a><span>/</span>상세 조회</p>
+            <a class="account-link" href="/" aria-label="내 계정"><span id="account-name">내 계정</span><span id="account-role" class="account-role"></span></a>
+        </header>
+        <main class="products-main">
+            <div class="page-title-row">
+                <div><p class="section-eyebrow">PRODUCT DETAILS</p><h1 id="page-heading">상품 상세<span>.</span></h1><p class="page-description">상품의 가격과 현재 재고를 확인하세요.</p></div>
+                <a id="back-to-list" class="outline-button back-link" href="/products.html">← 목록으로</a>
+            </div>
+            <p id="stock-result" class="notice stock-result" role="status" aria-live="polite" hidden></p>
+            <section class="inventory-panel detail-panel" aria-labelledby="detail-heading" aria-busy="true">
+                <div class="inventory-toolbar"><h2 id="detail-heading">상품 정보</h2><div class="page-actions"><a id="edit-product-link" class="outline-button back-link" hidden>상품 정보 수정</a><button id="refresh-button" class="outline-button" type="button" disabled>↻ 새로고침</button></div></div>
+                <div id="detail-state" class="list-state" role="status" aria-live="polite">
+                    <span class="state-icon" aria-hidden="true">◇</span><h3 id="state-heading">상품을 불러오는 중이에요.</h3><p id="state-description">잠시만 기다려 주세요.</p>
+                    <button id="retry-button" class="outline-button" type="button" hidden>다시 시도</button>
+                    <a id="login-link" class="state-login-link" href="/" hidden>로그인하러 가기 ↗</a>
+                </div>
+                <div id="product-info" class="product-info" hidden>
+                    <p id="product-id" class="detail-id"></p>
+                    <div class="detail-name-row"><h3 id="product-name"></h3><span id="product-status" class="stock-badge"></span></div>
+                    <dl class="detail-metrics"><div><dt>판매가</dt><dd id="product-price"></dd></div><div><dt>현재 재고</dt><dd id="product-stock"></dd></div></dl>
+                    <p id="stock-description" class="detail-note"></p>
+                    <a class="detail-history-link" href="#stock-history">재고 이력 보기 ↓</a>
+                </div>
+            </section>
+            <section id="stock-change" class="inventory-panel history-panel" aria-labelledby="stock-change-heading" aria-busy="false" hidden>
+                <div class="inventory-toolbar"><h2 id="stock-change-heading">입고·출고 처리</h2><span class="account-role">관리자 전용</span></div>
+                <form id="stock-form" class="product-form" novalidate>
+                    <fieldset id="stock-fields" disabled>
+                        <legend class="sr-only">재고 변경 정보</legend>
+                        <div class="form-columns">
+                            <div class="form-field"><label for="stock-type">처리 구분</label><select id="stock-type"><option value="increase">입고</option><option value="decrease">출고</option></select><p class="field-hint">입고는 재고를 더하고, 출고는 재고를 차감합니다.</p></div>
+                            <div class="form-field"><label for="stock-quantity">처리 수량 (개)</label><input id="stock-quantity" type="text" inputmode="numeric" required maxlength="10" aria-describedby="quantity-hint stock-preview" placeholder="예: 5"><p id="quantity-hint" class="field-hint">1~2,147,483,647개의 정수 · 쉼표 없이 입력</p></div>
+                        </div>
+                        <p id="stock-preview" class="create-note" aria-live="polite"></p>
+                        <p class="field-hint">예상 재고는 조회 시점 기준입니다. 처리 시 서버에서 실제 재고를 다시 확인합니다.</p>
+                        <div class="form-actions"><button id="stock-submit" class="primary-button compact-button" type="submit">입고 처리</button></div>
+                    </fieldset>
+                    <p id="stock-notice" class="notice" role="alert" hidden></p>
+                    <button id="stock-reload" class="outline-button stock-reload" type="button" hidden>상품 다시 조회</button>
+                </form>
+            </section>
+            <section id="stock-history" class="inventory-panel history-panel" aria-labelledby="history-heading" aria-busy="false" hidden>
+                <div class="inventory-toolbar">
+                    <div><h2 id="history-heading">재고 이력 <span id="history-count" class="history-count">—</span></h2><p class="history-caption">최신 기록순 · 한국 시간 기준</p></div>
+                    <div><label class="sr-only" for="history-size">페이지당 이력 수</label><select id="history-size" disabled><option value="10">10개씩 보기</option><option value="20">20개씩 보기</option><option value="50">50개씩 보기</option></select></div>
+                </div>
+                <div id="history-state" class="list-state" role="status" aria-live="polite">
+                    <span class="state-icon" aria-hidden="true">◇</span><h3 id="history-state-heading">이력을 불러오는 중이에요.</h3><p id="history-state-description">잠시만 기다려 주세요.</p><button id="history-retry" class="outline-button" type="button" hidden>이력 다시 시도</button>
+                </div>
+                <div id="history-table-wrap" hidden>
+                    <table class="product-table history-table"><caption class="sr-only">재고 변경 일시, 구분, 변경 수량, 변경 전후 재고</caption><thead><tr><th scope="col">기록 일시</th><th scope="col">구분</th><th scope="col" class="numeric">변경 수량</th><th scope="col" class="numeric">변경 전</th><th scope="col" class="numeric">변경 후</th></tr></thead><tbody id="history-rows"></tbody></table>
+                </div>
+                <div id="history-pagination" class="pagination" hidden>
+                    <p id="history-range"></p><nav aria-label="재고 이력 페이지 이동"><button id="history-previous" class="page-button" type="button" disabled>← 이전 이력</button><span id="history-page-status" role="status" aria-live="polite"></span><button id="history-next" class="page-button" type="button" disabled>다음 이력 →</button></nav>
+                </div>
+            </section>
+            <noscript><p class="notice">상품 정보를 확인하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+            <footer class="workspace-footer"><span>STOCKFLOW</span><span>재고의 흐름을, 한눈에.</span></footer>
+        </main>
+    </div>
+</div>
+</body>
+</html>

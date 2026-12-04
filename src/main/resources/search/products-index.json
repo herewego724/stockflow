@@ -1,0 +1,25 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "max_ngram_diff": 99,
+    "analysis": {
+      "filter": {
+        "product_prefix": { "type": "edge_ngram", "min_gram": 1, "max_gram": 100 }
+      },
+      "analyzer": {
+        "product_prefix": { "tokenizer": "standard", "filter": ["lowercase", "product_prefix"] }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id": { "type": "long" },
+      "name": {
+        "type": "text", "analyzer": "standard",
+        "fields": { "prefix": { "type": "text", "analyzer": "product_prefix", "search_analyzer": "standard" } }
+      }
+    }
+  }
+}

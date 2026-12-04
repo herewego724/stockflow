@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123d36">
+    <title>상품 등록 · StockFlow</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/auth.css">
+    <link rel="stylesheet" href="/assets/products.css">
+    <script src="/assets/product-create.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#page-heading">상품 등록으로 바로가기</a>
+<div class="workspace">
+    <aside class="sidebar" aria-label="워크스페이스 메뉴">
+        <a class="brand" href="/products.html" aria-label="StockFlow 상품 목록">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 10 16 3l12 7v13l-12 7-12-7V10Z" stroke="currentColor" stroke-width="2"/><path d="m4 10 12 7 12-7M16 17v13M10 6l12 7" stroke="currentColor" stroke-width="2"/></svg>StockFlow<span class="brand-dot">.</span>
+        </a>
+        <p class="menu-label">WORKSPACE</p>
+        <nav><a class="nav-item" href="/dashboard.html"><span aria-hidden="true">◫</span>대시보드</a><a class="nav-item" href="/products.html" aria-current="true"><span aria-hidden="true">▦</span>상품 목록</a></nav>
+        <div class="sidebar-footer"><span class="sidebar-dot"></span>Make every movement count.</div>
+    </aside>
+    <div class="workspace-body">
+        <header class="workspace-header">
+            <p class="breadcrumb"><a href="/products.html">상품 목록</a><span>/</span>상품 등록</p>
+            <a class="account-link" href="/" aria-label="내 계정"><span id="account-name">내 계정</span><span id="account-role" class="account-role"></span></a>
+        </header>
+        <main class="products-main">
+            <div class="page-title-row">
+                <div><p class="section-eyebrow">NEW PRODUCT</p><h1 id="page-heading">상품 등록<span>.</span></h1><p class="page-description">새 상품을 등록하고 재고 관리를 시작하세요.</p></div>
+                <a class="outline-button back-link" href="/products.html">← 목록으로</a>
+            </div>
+            <section class="inventory-panel create-panel" aria-labelledby="create-heading" aria-busy="true">
+                <div class="inventory-toolbar"><h2 id="create-heading">상품 기본 정보</h2><span class="account-role">관리자 전용</span></div>
+                <div id="create-state" class="list-state" role="status" aria-live="polite">
+                    <span class="state-icon" aria-hidden="true">◇</span><h3 id="state-heading">등록 권한을 확인하고 있어요.</h3><p id="state-description">잠시만 기다려 주세요.</p>
+                    <button id="retry-button" class="outline-button" type="button" hidden>다시 확인</button>
+                    <a id="login-link" class="state-login-link" href="/" hidden>로그인하러 가기 ↗</a>
+                    <a id="result-list-link" class="state-login-link" href="/products.html" hidden>상품 목록 확인하기 ↗</a>
+                </div>
+                <form id="create-form" class="product-form" novalidate hidden>
+                    <fieldset id="create-fields" disabled>
+                        <legend class="sr-only">등록할 상품 정보</legend>
+                        <p class="form-intro">모든 항목을 입력해 주세요.</p>
+                        <div class="form-field"><label for="name">상품명</label><input id="name" name="name" type="text" required maxlength="100" aria-describedby="name-hint" placeholder="예: 무선 키보드"><p id="name-hint" class="field-hint">앞뒤 공백을 제외하고 1~100자</p></div>
+                        <div class="form-columns">
+                            <div class="form-field"><label for="price">판매가 (원)</label><input id="price" name="price" type="text" inputmode="numeric" required maxlength="19" aria-describedby="price-hint" placeholder="예: 69000"><p id="price-hint" class="field-hint">0 이상의 정수 · 쉼표 없이 입력</p></div>
+                            <div class="form-field"><label for="stock">초기 재고 (개)</label><input id="stock" name="stockQuantity" type="text" inputmode="numeric" required maxlength="10" aria-describedby="stock-hint" placeholder="예: 24"><p id="stock-hint" class="field-hint">0~2,147,483,647개의 정수</p></div>
+                        </div>
+                        <p class="create-note">초기 재고는 첫 번째 재고 이력으로 기록됩니다. 재고가 없으면 0을 입력해 주세요.</p>
+                        <p id="create-notice" class="notice" role="alert" hidden></p>
+                        <div class="form-actions"><a class="outline-button back-link" href="/products.html">취소</a><button id="create-button" class="primary-button compact-button" type="submit">상품 등록</button></div>
+                    </fieldset>
+                </form>
+                <div id="create-success" class="create-success" hidden>
+                    <span class="success-mark" aria-hidden="true">✓</span><h3 id="success-heading" tabindex="-1">상품을 등록했습니다.</h3><p id="success-description"></p>
+                    <div class="success-actions"><a id="detail-link" class="primary-button compact-button" hidden>등록한 상품 보기 ↗</a><a class="outline-button back-link" href="/products.html">상품 목록</a></div>
+                </div>
+            </section>
+            <noscript><p class="notice">상품을 등록하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+            <footer class="workspace-footer"><span>STOCKFLOW</span><span>재고의 흐름을, 한눈에.</span></footer>
+        </main>
+    </div>
+</div>
+</body>
+</html>

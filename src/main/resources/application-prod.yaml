@@ -1,0 +1,46 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/stockflow
+    username: stockflow
+    password: ${STOCKFLOW_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 3000
+      validation-timeout: 1000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    clean-disabled: true
+    baseline-on-migrate: false
+  elasticsearch:
+    uris: http://elasticsearch:9200
+    username: elastic
+    password: ${STOCKFLOW_ELASTIC_PASSWORD}
+    connection-timeout: 2s
+    socket-timeout: 5s
+
+server:
+  forward-headers-strategy: framework
+  shutdown: graceful
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        secure: true
+        http-only: true
+        same-site: lax
+  error:
+    include-message: never
+    include-stacktrace: never
+
+stockflow:
+  search:
+    enabled: true
+    auto-sync:
+      enabled: true
+      delay-ms: 1000
+      retry-delay-ms: 5000

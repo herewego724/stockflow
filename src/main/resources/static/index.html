@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123d36">
+    <title>로그인 · StockFlow</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/auth.css">
+    <script src="/assets/login.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#login-heading">로그인으로 바로가기</a>
+<div class="page-shell">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="StockFlow 홈">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M4 10 16 3l12 7v13l-12 7-12-7V10Z" stroke="currentColor" stroke-width="2"/>
+                <path d="m4 10 12 7 12-7M16 17v13M10 6l12 7" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            StockFlow<span class="brand-dot">.</span>
+        </a>
+        <span class="header-caption">재고 관리 워크스페이스</span>
+    </header>
+
+    <main class="login-layout">
+        <section class="intro" aria-labelledby="intro-heading">
+            <p class="eyebrow"><span></span> KEEP YOUR BUSINESS FLOWING</p>
+            <h1 id="intro-heading">재고의 흐름을,<br><em>한눈에.</em></h1>
+            <p class="intro-description">입고부터 출고까지 이어지는 모든 순간.<br>흩어져 있던 재고 관리를 한곳에서 시작하세요.</p>
+
+            <div class="flow-illustration" aria-hidden="true">
+                <svg viewBox="0 0 500 235" fill="none">
+                    <path d="M45 173h410M100 48v151M200 48v151M300 48v151M400 48v151" stroke="currentColor" opacity=".08"/>
+                    <path d="m62 165 108-63 103 60 128-74" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 7" opacity=".35"/>
+                    <path d="m135 87 42-24 42 24v49l-42 24-42-24V87Z" fill="#1f5146" stroke="#87ae94"/>
+                    <path d="m135 87 42 24 42-24M177 111v49m-21-85 42 24" stroke="#87ae94"/>
+                    <path d="m253 150 33-19 33 19v38l-33 19-33-19v-38Z" fill="#346956" stroke="#b6cbb2"/>
+                    <path d="m253 150 33 19 33-19m-33 19v38m-16-66 33 19" stroke="#b6cbb2"/>
+                    <circle cx="62" cy="165" r="5" fill="#c5ddad"/>
+                    <circle cx="401" cy="88" r="6" fill="#c5ddad"/>
+                    <path d="m397 87 3 3 5-6" stroke="#123d36" stroke-width="1.5"/>
+                    <path d="m360 65 40-23 40 23v47l-40 23-40-23V65Z" stroke="#aac5a0" opacity=".6"/>
+                    <path d="m360 65 40 23 40-23m-40 23v47" stroke="#aac5a0" opacity=".6"/>
+                </svg>
+                <div class="flow-labels"><span>입고</span><span>보관</span><span>출고</span></div>
+            </div>
+            <p class="intro-note">더 명확한 재고, 더 가벼운 업무.</p>
+        </section>
+
+        <section class="access-panel" aria-labelledby="login-heading">
+            <div class="panel-content">
+                <p class="panel-eyebrow">YOUR WORKSPACE</p>
+                <div id="login-view">
+                    <h2 id="login-heading" tabindex="-1">반가워요,<br>다시 시작해 볼까요?</h2>
+                    <p class="panel-description">등록한 계정으로 로그인해 주세요.</p>
+                    <form id="login-form" novalidate>
+                        <fieldset id="credentials" disabled>
+                            <legend class="sr-only">로그인 정보</legend>
+                            <div class="form-field">
+                                <label for="email">이메일</label>
+                                <input id="email" name="email" type="email" autocomplete="username"
+                                       placeholder="name@company.com" maxlength="254" required
+                                       aria-describedby="notice" spellcheck="false" autocapitalize="none">
+                            </div>
+                            <div class="form-field">
+                                <label for="password">비밀번호</label>
+                                <div class="password-field">
+                                    <input id="password" name="password" type="password" autocomplete="current-password"
+                                           placeholder="비밀번호를 입력하세요" required aria-describedby="notice">
+                                    <button id="password-toggle" class="password-toggle" type="button"
+                                            aria-label="비밀번호 표시" aria-pressed="false">보기</button>
+                                </div>
+                            </div>
+                            <button id="login-button" class="primary-button" type="submit">
+                                <span id="login-label">로그인 상태 확인 중…</span><span aria-hidden="true">↗</span>
+                            </button>
+                        </fieldset>
+                    </form>
+                    <p class="auth-switch">아직 계정이 없으신가요? <a href="/signup.html">회원가입</a></p>
+                </div>
+
+                <div id="member-view" hidden>
+                    <span class="signed-in-badge"><span></span>로그인 완료</span>
+                    <h2 id="member-heading" tabindex="-1"><span id="member-name"></span>님,<br>반갑습니다.</h2>
+                    <p class="panel-description">오늘의 재고 관리를 시작할 준비가 되었어요.</p>
+                    <dl class="member-details">
+                        <div><dt>이메일</dt><dd id="member-email"></dd></div>
+                        <div><dt>계정 권한</dt><dd id="member-role"></dd></div>
+                    </dl>
+                    <a class="primary-button" href="/dashboard.html">대시보드 보기 <span aria-hidden="true">↗</span></a>
+                    <a class="secondary-button account-products-link" href="/products.html">상품 목록 보기 <span aria-hidden="true">↗</span></a>
+                    <button id="logout-button" class="secondary-button" type="button">로그아웃</button>
+                </div>
+
+                <p id="notice" class="notice" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+                <noscript><p class="notice">로그인하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+                <div class="panel-footer"><span class="footer-line"></span>작은 흐름들이 모여, 더 나은 비즈니스로.</div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><span>STOCKFLOW</span><span>Make every movement count.</span></footer>
+</div>
+</body>
+</html>

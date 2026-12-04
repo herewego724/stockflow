@@ -1,0 +1,25 @@
+spring:
+  elasticsearch:
+    uris: http://127.0.0.1:19200
+    username: elastic
+    password: ${STOCKFLOW_ELASTIC_PASSWORD:stockflow_local_search_password}
+    connection-timeout: 2s
+    socket-timeout: 10s
+  datasource:
+    url: jdbc:postgresql://localhost:15432/stockflow
+    username: stockflow
+    password: stockflow_local_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+stockflow:
+  search:
+    enabled: true
+    auto-sync:
+      enabled: true
+      delay-ms: 1000
+      retry-delay-ms: 5000

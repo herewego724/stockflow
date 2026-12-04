@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123d36">
+    <title>상품 목록 · StockFlow</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/auth.css">
+    <link rel="stylesheet" href="/assets/products.css">
+    <script src="/assets/products.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#page-heading">상품 목록으로 바로가기</a>
+<div class="workspace">
+    <aside class="sidebar" aria-label="워크스페이스 메뉴">
+        <a class="brand" href="/products.html" aria-label="StockFlow 상품 목록">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M4 10 16 3l12 7v13l-12 7-12-7V10Z" stroke="currentColor" stroke-width="2"/>
+                <path d="m4 10 12 7 12-7M16 17v13M10 6l12 7" stroke="currentColor" stroke-width="2"/>
+            </svg>StockFlow<span class="brand-dot">.</span>
+        </a>
+        <p class="menu-label">WORKSPACE</p>
+        <nav><a class="nav-item" href="/dashboard.html"><span aria-hidden="true">◫</span>대시보드</a><a class="nav-item" href="/products.html" aria-current="page"><span aria-hidden="true">▦</span>상품 목록</a></nav>
+        <div class="sidebar-footer"><span class="sidebar-dot"></span>Make every movement count.</div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-header">
+            <p class="breadcrumb">워크스페이스 <span>/</span> 상품 관리</p>
+            <a class="account-link" href="/" aria-label="내 계정"><span id="account-name">내 계정</span><span id="account-role" class="account-role"></span></a>
+        </header>
+        <main class="products-main">
+            <div class="page-title-row">
+                <div><p class="section-eyebrow">PRODUCT INVENTORY</p><h1 id="page-heading">상품 목록<span>.</span></h1><p class="page-description">등록된 상품과 현재 재고를 한눈에 확인하세요.</p></div>
+                <div class="page-actions"><a id="create-product-link" class="primary-button compact-button" href="/product-create.html" hidden>+ 상품 등록</a><button id="refresh-button" class="outline-button" type="button" disabled><span aria-hidden="true">↻</span> 새로고침</button></div>
+            </div>
+
+            <form id="search-form" class="product-search" role="search" aria-label="상품 검색" novalidate>
+                <label for="search-query">상품명 검색</label>
+                <div class="search-controls"><input id="search-query" name="query" type="search" maxlength="100" placeholder="예: 무선 키보드" aria-describedby="search-hint search-notice" autocomplete="off"><button id="search-button" class="primary-button compact-button" type="submit">검색</button><button id="search-reset" class="outline-button" type="button">전체 상품</button></div>
+                <p id="search-hint" class="field-hint">상품명이나 단어 앞부분으로 검색하세요. 등록·수정한 상품은 검색에 반영되기까지 잠시 걸릴 수 있어요.</p>
+                <p id="search-notice" class="notice" role="alert" hidden></p>
+            </form>
+            <section class="inventory-panel" aria-labelledby="inventory-heading" aria-busy="true">
+                <div class="inventory-toolbar">
+                    <div><h2 id="inventory-heading"><span id="inventory-title">전체 상품</span> <span id="total-products">—</span></h2><p id="search-summary" class="search-summary" hidden></p></div>
+                    <div class="list-options"><span class="sort-label">최신 등록순</span><label class="sr-only" for="page-size">페이지당 상품 수</label><select id="page-size" disabled><option value="10">10개씩 보기</option><option value="20">20개씩 보기</option><option value="50">50개씩 보기</option></select></div>
+                </div>
+
+                <p id="search-limit" class="search-limit" hidden>검색 결과는 처음 10,000건 범위까지 볼 수 있어요. 검색어를 더 구체적으로 입력해 주세요.</p>
+
+                <div id="list-state" class="list-state" role="status" aria-live="polite">
+                    <span class="state-icon" aria-hidden="true">◇</span><h3 id="state-heading">상품을 불러오는 중이에요.</h3><p id="state-description">잠시만 기다려 주세요.</p>
+                    <button id="retry-button" class="outline-button" type="button" hidden>다시 시도</button>
+                    <a id="login-link" class="state-login-link" href="/" hidden>로그인하러 가기 ↗</a>
+                </div>
+
+                <div id="product-table-wrap" hidden>
+                    <table class="product-table"><caption class="sr-only">상품명, 상품 번호, 판매가, 재고 수량과 판매 상태</caption><thead><tr><th scope="col">상품명</th><th scope="col">상품 번호</th><th scope="col" class="numeric">판매가</th><th scope="col" class="numeric">현재 재고</th><th scope="col">상태</th></tr></thead><tbody id="product-rows"></tbody></table>
+                </div>
+
+                <div id="pagination" class="pagination" hidden>
+                    <p id="item-range"></p><nav aria-label="상품 페이지 이동"><button id="previous-button" class="page-button" type="button" disabled>← 이전</button><span id="page-status" role="status" aria-live="polite"></span><button id="next-button" class="page-button" type="button" disabled>다음 →</button></nav>
+                </div>
+            </section>
+            <noscript><p class="notice">상품 목록을 확인하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+            <footer class="workspace-footer"><span>STOCKFLOW</span><span>재고의 흐름을, 한눈에.</span></footer>
+        </main>
+    </div>
+</div>
+</body>
+</html>

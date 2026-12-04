@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123d36">
+    <title>회원가입 · StockFlow</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/auth.css">
+    <script src="/assets/signup.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#signup-heading">회원가입으로 바로가기</a>
+<div class="page-shell">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="StockFlow 홈">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M4 10 16 3l12 7v13l-12 7-12-7V10Z" stroke="currentColor" stroke-width="2"/>
+                <path d="m4 10 12 7 12-7M16 17v13M10 6l12 7" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            StockFlow<span class="brand-dot">.</span>
+        </a>
+        <span class="header-caption">재고 관리 워크스페이스</span>
+    </header>
+
+    <main class="login-layout signup-layout">
+        <section class="intro" aria-labelledby="intro-heading">
+            <p class="eyebrow"><span></span> A BETTER FLOW STARTS HERE</p>
+            <h1 id="intro-heading">새로운 시작,<br><em>가벼운 흐름.</em></h1>
+            <p class="intro-description">재고를 더 명확하게, 업무를 더 간편하게.<br>StockFlow와 함께 첫걸음을 시작하세요.</p>
+            <div class="flow-illustration" aria-hidden="true">
+                <svg viewBox="0 0 500 235" fill="none">
+                    <path d="M45 173h410M100 48v151M200 48v151M300 48v151M400 48v151" stroke="currentColor" opacity=".08"/>
+                    <path d="m62 165 108-63 103 60 128-74" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 7" opacity=".35"/>
+                    <path d="m135 87 42-24 42 24v49l-42 24-42-24V87Z" fill="#1f5146" stroke="#87ae94"/>
+                    <path d="m135 87 42 24 42-24M177 111v49m-21-85 42 24" stroke="#87ae94"/>
+                    <path d="m253 150 33-19 33 19v38l-33 19-33-19v-38Z" fill="#346956" stroke="#b6cbb2"/>
+                    <path d="m253 150 33 19 33-19m-33 19v38m-16-66 33 19" stroke="#b6cbb2"/>
+                    <circle cx="62" cy="165" r="5" fill="#c5ddad"/>
+                    <circle cx="401" cy="88" r="6" fill="#c5ddad"/>
+                    <path d="m397 87 3 3 5-6" stroke="#123d36" stroke-width="1.5"/>
+                    <path d="m360 65 40-23 40 23v47l-40 23-40-23V65Z" stroke="#aac5a0" opacity=".6"/>
+                    <path d="m360 65 40 23 40-23m-40 23v47" stroke="#aac5a0" opacity=".6"/>
+                </svg>
+                <div class="flow-labels"><span>입고</span><span>보관</span><span>출고</span></div>
+            </div>
+            <p class="intro-note">더 명확한 재고, 더 가벼운 업무.</p>
+        </section>
+
+        <section class="access-panel" aria-labelledby="signup-heading">
+            <div class="panel-content">
+                <p class="panel-eyebrow">JOIN YOUR WORKSPACE</p>
+                <div id="signup-view">
+                    <h2 id="signup-heading" tabindex="-1">함께 시작해요.</h2>
+                    <p class="panel-description">계정을 만들고 재고 관리의 흐름을 이어가세요.</p>
+                    <form id="signup-form" novalidate>
+                        <fieldset id="signup-fields" disabled>
+                            <legend class="sr-only">회원가입 정보</legend>
+                            <div class="form-field">
+                                <label for="name">이름</label>
+                                <input id="name" name="name" type="text" autocomplete="name" maxlength="50"
+                                       placeholder="이름을 입력하세요" required aria-describedby="signup-notice">
+                            </div>
+                            <div class="form-field">
+                                <label for="email">이메일</label>
+                                <input id="email" name="email" type="email" autocomplete="username" maxlength="254"
+                                       placeholder="name@company.com" required spellcheck="false" autocapitalize="none"
+                                       aria-describedby="signup-notice">
+                            </div>
+                            <div class="form-field">
+                                <label for="password">비밀번호</label>
+                                <div class="password-field">
+                                    <input id="password" name="password" type="password" autocomplete="new-password"
+                                           placeholder="12~64자로 입력하세요" required aria-describedby="password-hint signup-notice">
+                                    <button id="password-toggle" class="password-toggle" type="button"
+                                            aria-label="비밀번호 표시" aria-pressed="false">보기</button>
+                                </div>
+                                <p id="password-hint" class="field-hint">12~64자 · 한글만 사용할 경우 최대 24자</p>
+                            </div>
+                            <div class="form-field">
+                                <label for="password-confirm">비밀번호 확인</label>
+                                <input id="password-confirm" name="password-confirm" type="password" autocomplete="new-password"
+                                       placeholder="비밀번호를 한 번 더 입력하세요" required aria-describedby="signup-notice">
+                            </div>
+                            <button class="primary-button" type="submit"><span id="signup-label">로그인 상태 확인 중…</span></button>
+                        </fieldset>
+                    </form>
+                    <p class="auth-switch">이미 계정이 있으신가요? <a id="login-link" href="/">로그인</a></p>
+                </div>
+                <div id="signup-success" hidden>
+                    <span class="success-mark" aria-hidden="true">✓</span>
+                    <h2 id="success-heading" tabindex="-1">가입이 완료됐어요.</h2>
+                    <p class="panel-description">등록한 이메일과 비밀번호로 로그인해 주세요.</p>
+                    <a class="primary-button" href="/">로그인하러 가기 <span aria-hidden="true">↗</span></a>
+                </div>
+                <p id="signup-notice" class="notice" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+                <noscript><p class="notice">회원가입하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+                <div class="panel-footer"><span class="footer-line"></span>작은 흐름들이 모여, 더 나은 비즈니스로.</div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><span>STOCKFLOW</span><span>Make every movement count.</span></footer>
+</div>
+</body>
+</html>
