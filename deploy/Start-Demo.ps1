@@ -67,7 +67,14 @@ try {
     }
 
     Invoke-DemoCompose -Arguments @('restart', 'proxy')
-    $ready = Invoke-RestMethod 'http://127.0.0.1:18080/api/ready' -TimeoutSec 10
+    $ready = $null
+    for ($attempt=0; $attempt -lt 10; $attempt++) {
+        try {
+            $ready = Invoke-RestMethod 'http://127.0.0.1:18080/api/ready' -TimeoutSec 5
+            if ($ready.status -eq 'UP') { break }
+        } catch { }
+        Start-Sleep -Seconds 1
+    }
     if ($ready.status -ne 'UP') { throw 'Demo readiness check failed.' }
 
     $publicUrl = $null

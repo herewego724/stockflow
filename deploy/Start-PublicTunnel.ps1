@@ -19,7 +19,7 @@ if (Test-Path -LiteralPath $stateFile) {
     $candidate = Get-Process -Id $saved.ProcessId -ErrorAction SilentlyContinue
     $details = Get-CimInstance Win32_Process -Filter "ProcessId=$($saved.ProcessId)" -ErrorAction SilentlyContinue
     if ($candidate -and $candidate.ProcessName -eq 'ssh' -and
-            $candidate.StartTime.ToUniversalTime().ToString('O') -eq $saved.StartedAt -and
+            $candidate.StartTime.ToUniversalTime() -eq ([DateTimeOffset]$saved.StartedAt).UtcDateTime -and
             $details.CommandLine -like '*nokey@localhost.run*' -and $details.CommandLine -like '*80:127.0.0.1:18080*' -and
             $details.CommandLine.Contains($knownHosts)) {
         $process = $candidate
@@ -38,7 +38,7 @@ if (-not $process) {
     $sshArguments = @('-T', '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes', '-o', 'IdentityFile=none',
         '-o', 'StrictHostKeyChecking=yes', '-o', "UserKnownHostsFile=`"$knownHosts`"", '-o', 'HostKeyAlgorithms=ssh-ed25519',
         '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=3', '-o', 'ExitOnForwardFailure=yes',
-        '-R', '80:127.0.0.1:18080', 'nokey@localhost.run', '--', '--output', 'json')
+        '-R', '80:127.0.0.1:18080', 'nokey@localhost.run', '--', '--output', 'json', '--inject-http-proxy-headers')
     $process = Start-Process -FilePath $ssh -ArgumentList $sshArguments -WindowStyle Hidden -PassThru -RedirectStandardOutput $outputFile -RedirectStandardError $errorFile
     @{ProcessId=$process.Id;StartedAt=$process.StartTime.ToUniversalTime().ToString('O')} |
         ConvertTo-Json | Set-Content -LiteralPath $stateFile -Encoding utf8
