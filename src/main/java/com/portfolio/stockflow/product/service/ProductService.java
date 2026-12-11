@@ -12,6 +12,11 @@ import com.portfolio.stockflow.product.domain.StockMovement;
 import com.portfolio.stockflow.product.domain.StockMovementType;
 import com.portfolio.stockflow.product.dto.StockMovementResponse;
 import com.portfolio.stockflow.product.dto.StockFilter;
+import com.portfolio.stockflow.product.dto.StockMovementFilter;
+import org.springframework.data.jpa.domain.Specification;
+import jakarta.persistence.criteria.Predicate;
+
+import java.util.ArrayList;
 import com.portfolio.stockflow.product.repository.StockMovementRepository;
 import com.portfolio.stockflow.product.search.SearchOutboxEvent;
 import com.portfolio.stockflow.product.search.SearchOutboxRepository;
@@ -141,6 +146,15 @@ public class ProductService {
             int page,
             int size
     ) {
+        return getStockMovements(productId, page, size, new StockMovementFilter(null, null, null));
+    }
+
+    public Page<StockMovementResponse> getStockMovements(
+            long productId,
+            int page,
+            int size,
+            StockMovementFilter filter
+    ) {
         if (!productRepository.existsById(productId)) {
             throw new ProductNotFoundException(productId);
         }
@@ -151,7 +165,18 @@ public class ProductService {
                 Sort.by(Sort.Direction.DESC, "id")
         );
 
-        return stockMovementRepository.findByProduct_Id(productId, pageRequest)
+        var from = filter.fromInclusive();
+        var to = filter.toExclusive();
+        Specification<StockMovement> conditions = (root, query, builder) -> {
+            var predicates = new ArrayList<Predicate>();
+            predicates.add(builder.equal(root.get("product").get("id"), productId));
+            if (filter.type() != null) predicates.add(builder.equal(root.get("type"), filter.type()));
+            if (from != null) predicates.add(builder.greaterThanOrEqualTo(root.get("createdAt"), from));
+            if (to != null) predicates.add(builder.lessThan(root.get("createdAt"), to));
+            return builder.and(predicates.toArray(Predicate[]::new));
+        };
+
+        return stockMovementRepository.findAll(conditions, pageRequest)
                 .map(StockMovementResponse::from);
     }
 }

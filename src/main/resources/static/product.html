@@ -72,9 +72,19 @@
             <section id="stock-history" class="inventory-panel history-panel" aria-labelledby="history-heading" aria-busy="false" hidden>
                 <div class="inventory-toolbar">
                     <div><h2 id="history-heading">재고 이력 <span id="history-count" class="history-count">—</span></h2><p class="history-caption">최신 기록순 · 한국 시간 기준</p></div>
-                    <div class="history-options"><button id="history-export" class="outline-button" type="button" aria-describedby="history-export-hint" disabled>현재 페이지 CSV</button><label class="sr-only" for="history-size">페이지당 이력 수</label><select id="history-size" disabled><option value="10">10개씩 보기</option><option value="20">20개씩 보기</option><option value="50">50개씩 보기</option></select></div>
+                    <div class="history-options"><button id="history-export" class="outline-button" type="button" aria-describedby="history-export-hint history-filter-summary" disabled>현재 페이지 CSV</button><label class="sr-only" for="history-size">페이지당 이력 수</label><select id="history-size" disabled><option value="10">10개씩 보기</option><option value="20">20개씩 보기</option><option value="50">50개씩 보기</option></select></div>
                 </div>
-                <p id="history-export-hint" class="filter-hint">현재 페이지에 표시된 이력을 최신순으로 내려받습니다. 한국 시간과 변경 전후 수량을 포함합니다.</p>
+                <form id="history-filters" class="history-filters" aria-label="재고 이력 조회 조건" novalidate>
+                    <div><label for="history-from">시작일</label><input id="history-from" name="from" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="history-date-hint" disabled></div>
+                    <div><label for="history-to">종료일</label><input id="history-to" name="to" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="history-date-hint" disabled></div>
+                    <div class="history-filter-type"><label for="history-type">처리 구분</label><select id="history-type" name="type" disabled><option value="">모든 이력</option><option value="INCREASE">입고</option><option value="DECREASE">출고</option><option value="INITIAL">초기 재고</option></select></div>
+                    <button id="history-apply" class="primary-button compact-button" type="submit" disabled>조회</button>
+                    <button id="history-reset" class="outline-button" type="button" disabled>조건 초기화</button>
+                    <p id="history-date-hint" class="history-date-hint">날짜는 한국 시간 기준이며 시작일과 종료일을 모두 포함합니다. 날짜를 비워 두면 기간을 제한하지 않습니다.</p>
+                    <p id="history-filter-notice" class="notice" role="alert" hidden></p>
+                </form>
+                <p id="history-filter-summary" class="filter-hint" role="status" aria-live="polite">전체 기간 · 모든 이력</p>
+                <p id="history-export-hint" class="filter-hint">조회한 조건의 현재 페이지를 최신순으로 내려받습니다. 조건을 변경했다면 먼저 ‘조회’를 눌러 주세요.</p>
                 <div id="history-state" class="list-state" role="status" aria-live="polite">
                     <span class="state-icon" aria-hidden="true">◇</span><h3 id="history-state-heading">이력을 불러오는 중이에요.</h3><p id="history-state-description">잠시만 기다려 주세요.</p><button id="history-retry" class="outline-button" type="button" hidden>이력 다시 시도</button>
                 </div>

@@ -1,6 +1,6 @@
 # StockFlow
 
-Java와 Spring Boot로 만든 재고 관리 웹 애플리케이션입니다. 상품 등록·수정, 입고·출고, 변경 이력, 상품명 검색과 재고 대시보드를 제공합니다. 기말 과제 평가는 **IntelliJ에서 앱을 실행하고 `http://localhost:8080`에 접속하는 방식**으로 진행합니다.
+Java와 Spring Boot로 만든 재고 관리 웹 애플리케이션입니다. 상품 등록·수정, 입고·출고, 변경 이력, 상품명 검색과 재고 대시보드를 제공합니다. **IntelliJ에서 앱을 실행하고 `http://localhost:8080`에 접속**해 확인할 수 있습니다. 수업 시연과 제출을 위한 [무료 외부 운영 계획](docs/free-class-demo-plan.md)도 별도로 준비하고 있습니다. 외부 무료 서비스는 아직 배포하지 않았습니다.
 
 ## 주요 기능
 
@@ -8,6 +8,7 @@ Java와 Spring Boot로 만든 재고 관리 웹 애플리케이션입니다. 상
 - 일반 회원과 관리자: 상품·재고 이력·검색·대시보드 조회
 - 재고 보기: 전체·품절(0개)·부족(5개 이하, 품절 포함), DB 전체에서 필터링한 뒤 페이지 이동
 - 재고 이력: 현재 페이지를 한국 시간·변경 전후 수량이 담긴 CSV로 다운로드
+- 이력 조회 조건: 한국 시간 기준 날짜 범위와 입고·출고·초기 재고 구분, 같은 조건으로 페이지 이동·CSV 다운로드
 - 재고 변경과 이력 저장을 같은 트랜잭션에서 처리하고, 동시 출고는 상품 행 잠금으로 보호
 - PostgreSQL의 상품 원본과 Elasticsearch의 상품명 검색을 분리
 - Transactional Outbox로 검색 작업을 보관하고 장애 복구 후 재시도
@@ -88,6 +89,7 @@ Docker Desktop이 실행된 상태에서 전체 검사를 실행합니다. 통�
 
 - [IntelliJ 로컬 평가와 시연 순서](docs/local-demo.md)
 - [재고 보기와 이력 CSV 사용·검증 방법](docs/stock-filter-and-csv.md)
+- [입출고 이력의 기간·구분 조회](docs/history-filters.md)
 - [초기 관리자 설정](docs/admin-bootstrap.md)
 - [상품 검색 설계](docs/product-search.md)
 - [검색 장애 재현과 해결](docs/troubleshooting-search-outbox.md)

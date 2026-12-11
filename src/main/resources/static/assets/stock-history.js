@@ -12,6 +12,14 @@
     const size = document.querySelector("#history-size");
     const count = document.querySelector("#history-count");
     const exportButton = document.querySelector("#history-export");
+    const filterForm = document.querySelector("#history-filters");
+    const fromInput = document.querySelector("#history-from");
+    const toInput = document.querySelector("#history-to");
+    const typeInput = document.querySelector("#history-type");
+    const applyFilters = document.querySelector("#history-apply");
+    const resetFilters = document.querySelector("#history-reset");
+    const filterNotice = document.querySelector("#history-filter-notice");
+    const filterSummary = document.querySelector("#history-filter-summary");
     const numbers = new Intl.NumberFormat("ko-KR");
     const dates = new Intl.DateTimeFormat("ko-KR", {
         timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
@@ -31,18 +39,41 @@
     let generation = 0;
     let controller = null;
     let exportRows = [];
+    let activeFilters = { from: "", to: "", type: "" };
+    let filterProductId = null;
+
+    function draftFilters() {
+        return { from: fromInput.value, to: toInput.value, type: typeInput.value };
+    }
+
+    function filtersChanged() {
+        const draft = draftFilters();
+        return !fromInput.validity.valid || !toInput.validity.valid
+            || Object.keys(draft).some(key => draft[key] !== activeFilters[key]);
+    }
+
+    function updateFilterSummary() {
+        const { from, to, type } = activeFilters;
+        const period = from && to ? `${from} ~ ${to}` : from ? `${from}부터` : to ? `${to}까지` : "전체 기간";
+        filterSummary.textContent = `${period} · ${type ? types.get(type).label : "모든 이력"}`
+            + (filtersChanged() ? " · 조건을 변경했어요. ‘조회’를 눌러 적용해 주세요." : "");
+    }
 
     class HttpFailure extends Error {
         constructor(status) { super("Request failed"); this.status = status; }
     }
 
     function updateControls() {
+        const dirty = filtersChanged();
         panel.setAttribute("aria-busy", String(busy));
-        size.disabled = busy || !productId;
-        retry.disabled = busy;
-        previous.disabled = busy || !loaded || activePage === 0;
-        next.disabled = busy || !loaded || activePage + 1 >= totalPages;
-        exportButton.disabled = busy || !loaded || !productId || exportRows.length === 0;
+        filterForm.setAttribute("aria-busy", String(busy));
+        for (const control of [fromInput, toInput, typeInput, applyFilters, resetFilters]) control.disabled = busy || !productId;
+        size.disabled = busy || !productId || dirty;
+        retry.disabled = busy || dirty;
+        previous.disabled = busy || dirty || !loaded || activePage === 0;
+        next.disabled = busy || dirty || !loaded || activePage + 1 >= totalPages;
+        exportButton.disabled = busy || dirty || !loaded || !productId || exportRows.length === 0;
+        updateFilterSummary();
     }
 
     function showState(heading, description, canRetry = false) {
@@ -73,6 +104,12 @@
         pagination.hidden = true;
         document.querySelector("#history-range").textContent = "";
         document.querySelector("#history-page-status").textContent = "";
+        fromInput.value = activeFilters.from;
+        toInput.value = activeFilters.to;
+        typeInput.value = activeFilters.type;
+        filterNotice.hidden = true;
+        fromInput.removeAttribute("aria-invalid");
+        toInput.removeAttribute("aria-invalid");
         updateControls();
     }
 
@@ -89,7 +126,8 @@
         totalPages = data.totalPages;
         count.textContent = numbers.format(data.totalElements);
         if (data.content.length === 0) {
-            showState("등록된 재고 이력이 없습니다.", "입출고 이력이 생기면 이곳에서 확인할 수 있어요.");
+            if (Object.values(activeFilters).some(Boolean)) showState("조건에 맞는 이력이 없습니다.", "기간이나 처리 구분을 바꾸거나 ‘조건 초기화’를 눌러 전체 이력을 확인해 주세요.");
+            else showState("등록된 재고 이력이 없습니다.", "입출고 이력이 생기면 이곳에서 확인할 수 있어요.");
             return;
         }
         const fragment = document.createDocumentFragment();
@@ -132,7 +170,9 @@
     }
 
     async function fetchPage(page, signal) {
-        const response = await fetch(`/api/products/${productId}/stock/movements?page=${page}&size=${size.value}`, {
+        const params = new URLSearchParams({ page: String(page), size: size.value });
+        for (const [key, value] of Object.entries(activeFilters)) if (value) params.set(key, value);
+        const response = await fetch(`/api/products/${productId}/stock/movements?${params}`, {
             credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" }, signal
         });
         if (!response.ok) throw new HttpFailure(response.status);
@@ -179,6 +219,8 @@
                 window.dispatchEvent(new CustomEvent("stockflow:product-missing"));
             } else if (error instanceof HttpFailure && error.status === 403) {
                 showState("이력을 조회할 권한이 없습니다.", "계정 정보를 확인한 뒤 다시 시도해 주세요.", true);
+            } else if (error instanceof HttpFailure && error.status === 400) {
+                showState("조회 조건을 확인해 주세요.", "날짜 형식과 시작일·종료일 순서를 확인한 뒤 다시 조회해 주세요.");
             } else {
                 showState("재고 이력을 불러오지 못했습니다.", "서버 연결 상태를 확인하고 다시 시도해 주세요.", true);
             }
@@ -196,6 +238,11 @@
     window.addEventListener("stockflow:product-ready", event => {
         clearHistory();
         productId = event.detail.productId;
+        if (filterProductId !== productId) {
+            activeFilters = { from: "", to: "", type: "" };
+            filterForm.reset();
+            filterProductId = productId;
+        }
         panel.hidden = false;
         loadPage(0);
     });
@@ -203,8 +250,41 @@
     next.addEventListener("click", () => loadPage(activePage + 1));
     retry.addEventListener("click", () => loadPage(requestedPage));
     size.addEventListener("change", () => loadPage(0));
+    for (const input of [fromInput, toInput, typeInput]) input.addEventListener("input", () => {
+        filterNotice.hidden = true;
+        fromInput.removeAttribute("aria-invalid");
+        toInput.removeAttribute("aria-invalid");
+        updateControls();
+    });
+    filterForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (busy || !productId) return;
+        const draft = draftFilters();
+        if (!fromInput.validity.valid || !toInput.validity.valid
+                || (draft.from && draft.to && draft.from > draft.to)) {
+            filterNotice.textContent = "올바른 날짜를 입력하고 시작일이 종료일보다 늦지 않은지 확인해 주세요.";
+            filterNotice.hidden = false;
+            fromInput.setAttribute("aria-invalid", "true");
+            toInput.setAttribute("aria-invalid", "true");
+            fromInput.focus();
+            updateControls();
+            return;
+        }
+        activeFilters = draft;
+        filterNotice.hidden = true;
+        loadPage(0);
+    });
+    resetFilters.addEventListener("click", () => {
+        if (busy || !productId) return;
+        activeFilters = { from: "", to: "", type: "" };
+        filterForm.reset();
+        filterNotice.hidden = true;
+        fromInput.removeAttribute("aria-invalid");
+        toInput.removeAttribute("aria-invalid");
+        loadPage(0);
+    });
     exportButton.addEventListener("click", () => {
-        if (busy || !loaded || !productId || exportRows.length === 0) return;
+        if (busy || filtersChanged() || !loaded || !productId || exportRows.length === 0) return;
         const heading = ["기록 번호", "상품 번호", "기록 일시 (한국 시간)", "구분", "처리 수량", "변경 전 재고", "변경 후 재고"];
         const csv = "\uFEFF" + [heading, ...exportRows]
             .map(row => row.map(value => `"${value.replaceAll('"', '""')}"`).join(","))
@@ -212,7 +292,10 @@
         const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
         const link = document.createElement("a");
         link.href = url;
-        link.download = `stockflow-history-${productId}-page-${activePage + 1}.csv`;
+        const suffix = (activeFilters.type ? `-${activeFilters.type}` : "")
+            + (activeFilters.from ? `-from-${activeFilters.from}` : "")
+            + (activeFilters.to ? `-to-${activeFilters.to}` : "");
+        link.download = `stockflow-history-${productId}${suffix}-page-${activePage + 1}.csv`;
         document.body.append(link);
         link.click();
         link.remove();

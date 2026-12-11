@@ -4,6 +4,9 @@ import com.portfolio.stockflow.product.domain.Product;
 import com.portfolio.stockflow.product.dto.ProductCreateRequest;
 import com.portfolio.stockflow.product.dto.ProductResponse;
 import com.portfolio.stockflow.product.dto.StockFilter;
+import com.portfolio.stockflow.product.dto.StockMovementFilter;
+import com.portfolio.stockflow.product.domain.StockMovementType;
+import org.springframework.format.annotation.DateTimeFormat;
 import com.portfolio.stockflow.product.service.ProductService;
 import com.portfolio.stockflow.product.dto.ProductUpdateRequest;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -24,6 +27,7 @@ import com.portfolio.stockflow.global.dto.PageResponse;
 import com.portfolio.stockflow.product.dto.StockMovementResponse;
 
 import java.net.URI;
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/api/products")
@@ -83,10 +87,18 @@ public class ProductController {
             @Min(0) int page,
 
             @RequestParam(name = "size", defaultValue = "20")
-            @Min(1) @Max(100) int size
+            @Min(1) @Max(100) int size,
+
+            @RequestParam(name = "from", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+
+            @RequestParam(name = "to", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+
+            @RequestParam(name = "type", required = false) StockMovementType type
     ) {
         return PageResponse.from(
-                productService.getStockMovements(productId, page, size)
+                productService.getStockMovements(productId, page, size, new StockMovementFilter(from, to, type))
         );
     }
 
