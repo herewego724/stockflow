@@ -6,6 +6,7 @@ build/
 deploy/.env*
 !deploy/.env.prod.example
 deploy/.demo-admin.json
+deploy/.local-demo-accounts.json
 *.pem
 *.key
 !gradle/wrapper/gradle-wrapper.jar

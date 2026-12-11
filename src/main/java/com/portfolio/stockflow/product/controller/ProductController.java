@@ -3,6 +3,7 @@ package com.portfolio.stockflow.product.controller;
 import com.portfolio.stockflow.product.domain.Product;
 import com.portfolio.stockflow.product.dto.ProductCreateRequest;
 import com.portfolio.stockflow.product.dto.ProductResponse;
+import com.portfolio.stockflow.product.dto.StockFilter;
 import com.portfolio.stockflow.product.service.ProductService;
 import com.portfolio.stockflow.product.dto.ProductUpdateRequest;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -65,10 +66,12 @@ public class ProductController {
             @Min(0) int page,
 
             @RequestParam(name = "size", defaultValue = "20")
-            @Min(1) @Max(100) int size
+            @Min(1) @Max(100) int size,
+
+            @RequestParam(name = "stock", defaultValue = "ALL") StockFilter stock
     ) {
         return ProductPageResponse.from(
-                productService.getProducts(page, size)
+                productService.getProducts(page, size, stock)
         );
     }
 

@@ -39,14 +39,16 @@
             <form id="search-form" class="product-search" role="search" aria-label="상품 검색" novalidate>
                 <label for="search-query">상품명 검색</label>
                 <div class="search-controls"><input id="search-query" name="query" type="search" maxlength="100" placeholder="예: 무선 키보드" aria-describedby="search-hint search-notice" autocomplete="off" disabled><button id="search-button" class="primary-button compact-button" type="submit" disabled>검색</button><button id="search-reset" class="outline-button" type="button" disabled>전체 상품</button></div>
-                <p id="search-hint" class="field-hint">상품명이나 단어 앞부분으로 검색하세요. 등록·수정한 상품은 검색에 반영되기까지 잠시 걸릴 수 있어요.</p>
+                <p id="search-hint" class="field-hint">상품명이나 단어 앞부분으로 검색하세요. 등록·수정한 상품은 검색에 반영되기까지 잠시 걸릴 수 있어요. 이름 검색과 재고 보기는 각각 선택한 기준으로 조회합니다.</p>
                 <p id="search-notice" class="notice" role="alert" hidden></p>
             </form>
             <section class="inventory-panel" aria-labelledby="inventory-heading" aria-busy="true">
                 <div class="inventory-toolbar">
                     <div><h2 id="inventory-heading"><span id="inventory-title">전체 상품</span> <span id="total-products">—</span></h2><p id="search-summary" class="search-summary" hidden></p></div>
-                    <div class="list-options"><span class="sort-label">최신 등록순</span><label class="sr-only" for="page-size">페이지당 상품 수</label><select id="page-size" disabled><option value="10">10개씩 보기</option><option value="20">20개씩 보기</option><option value="50">50개씩 보기</option></select></div>
+                    <div class="list-options"><span class="sort-label">최신 등록순</span><label class="sr-only" for="stock-filter">재고 보기</label><select id="stock-filter" aria-describedby="stock-filter-hint" disabled><option value="ALL">전체 재고</option><option value="OUT_OF_STOCK">품절 · 0개</option><option value="LOW_STOCK">부족 · 5개 이하</option></select><label class="sr-only" for="page-size">페이지당 상품 수</label><select id="page-size" disabled><option value="10">10개씩 보기</option><option value="20">20개씩 보기</option><option value="50">50개씩 보기</option></select></div>
                 </div>
+
+                <p id="stock-filter-hint" class="filter-hint">재고 보기를 바꾸면 검색어를 해제하고 전체 상품에서 조회합니다. ‘5개 이하’에는 품절 상품도 포함됩니다.</p>
 
                 <p id="search-limit" class="search-limit" hidden>검색 결과는 처음 10,000건 범위까지 볼 수 있어요. 검색어를 더 구체적으로 입력해 주세요.</p>
 

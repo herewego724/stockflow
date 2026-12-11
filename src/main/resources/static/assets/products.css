@@ -35,7 +35,9 @@ button:disabled { cursor: default; opacity: .48; }
 .inventory-toolbar { padding: 23px 26px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid #e8ebdf; }
 .inventory-toolbar h2 { font-size: 14px; font-weight: 650; letter-spacing: -.02em; }
 #total-products { color: #688752; margin-left: 7px; font-variant-numeric: tabular-nums; }
-.list-options { display: flex; align-items: center; gap: 16px; }
+ .list-options { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+ .filter-hint { margin: 0; padding: 12px 26px; color: #798b68; font-size: 11px; line-height: 1.8; border-bottom: 1px solid #e8ebdf; }
+ .history-options { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .sort-label { color: #8e9985; font-size: 10px; }
 select { border: 1px solid #dce2d3; border-radius: 4px; background: #fffefb; color: #5a6b51; font: inherit; font-size: 11px; padding: 8px 10px; max-width: 100%; }
 select:focus-visible { outline: 2px solid #65916d; outline-offset: 2px; }

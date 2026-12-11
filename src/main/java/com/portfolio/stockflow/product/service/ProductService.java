@@ -11,6 +11,7 @@ import org.springframework.data.domain.Sort;
 import com.portfolio.stockflow.product.domain.StockMovement;
 import com.portfolio.stockflow.product.domain.StockMovementType;
 import com.portfolio.stockflow.product.dto.StockMovementResponse;
+import com.portfolio.stockflow.product.dto.StockFilter;
 import com.portfolio.stockflow.product.repository.StockMovementRepository;
 import com.portfolio.stockflow.product.search.SearchOutboxEvent;
 import com.portfolio.stockflow.product.search.SearchOutboxRepository;
@@ -118,13 +119,21 @@ public class ProductService {
     }
 
     public Page<Product> getProducts(int page, int size) {
+        return getProducts(page, size, StockFilter.ALL);
+    }
+
+    public Page<Product> getProducts(int page, int size, StockFilter stockFilter) {
         PageRequest pageRequest = PageRequest.of(
                 page,
                 size,
                 Sort.by(Sort.Direction.DESC, "id")
         );
 
-        return productRepository.findAll(pageRequest);
+        return switch (stockFilter) {
+            case ALL -> productRepository.findAll(pageRequest);
+            case OUT_OF_STOCK -> productRepository.findByStockQuantity(0, pageRequest);
+            case LOW_STOCK -> productRepository.findByStockQuantityLessThanEqual(5, pageRequest);
+        };
     }
 
     public Page<StockMovementResponse> getStockMovements(

@@ -20,7 +20,7 @@
 비밀번호는 앞뒤 공백을 포함한 입력값 그대로 사용합니다.
 비밀번호를 소스 코드나 공유하는 실행 설정에 기록하지 않습니다.
 
-4. Docker Desktop을 켜고, 프로젝트 터미널에서 `docker compose up -d`로 로컬 PostgreSQL을 실행합니다.
+4. Docker Desktop을 켜고, 프로젝트 터미널에서 `docker compose up -d --wait`로 로컬 PostgreSQL과 Elasticsearch를 실행합니다.
 5. 애플리케이션을 실행합니다. 새 이메일이면 비밀번호를 해시로 저장하고 `ADMIN` 계정을 생성합니다.
 6. 생성 후 `STOCKFLOW_BOOTSTRAP_ADMIN_ENABLED`를 `false`로 바꾸고 비밀번호 환경변수를 제거합니다.
    다음 실행부터는 저장된 관리자 계정으로 로그인합니다.

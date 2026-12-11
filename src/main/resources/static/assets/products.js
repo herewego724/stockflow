@@ -14,6 +14,8 @@
     const retry = document.querySelector("#retry-button");
     const login = document.querySelector("#login-link");
     const pageSize = document.querySelector("#page-size");
+    const stockFilter = document.querySelector("#stock-filter");
+    const stockLabels = new Map([["ALL", "전체 상품"], ["OUT_OF_STOCK", "품절 상품"], ["LOW_STOCK", "재고 부족 상품 · 5개 이하"]]);
     const searchForm = document.querySelector("#search-form");
     const searchInput = document.querySelector("#search-query");
     const searchNotice = document.querySelector("#search-notice");
@@ -32,12 +34,13 @@
     function listParams(page) {
         const params = new URLSearchParams({ page: String(page), size: pageSize.value });
         if (activeQuery) params.set("query", activeQuery);
+        else if (stockFilter.value !== "ALL") params.set("stock", stockFilter.value);
         return params;
     }
 
     function updateContext(page) {
         window.history.replaceState(null, "", `/products.html?${listParams(page)}`);
-        document.querySelector("#inventory-title").textContent = activeQuery ? "검색 결과" : "전체 상품";
+        document.querySelector("#inventory-title").textContent = activeQuery ? "검색 결과" : stockLabels.get(stockFilter.value);
         searchSummary.textContent = activeQuery ? `“${activeQuery}” 검색 결과` : "";
         searchSummary.hidden = !activeQuery;
     }
@@ -79,6 +82,7 @@
         panel.setAttribute("aria-busy", String(busy));
         refresh.disabled = busy || authRequired;
         pageSize.disabled = busy || authRequired;
+        stockFilter.disabled = busy || authRequired;
         retry.disabled = busy;
         searchInput.disabled = busy || authRequired;
         document.querySelector("#search-button").disabled = busy || authRequired;
@@ -117,6 +121,7 @@
         searchLimit.hidden = !activeQuery || data.totalElements <= 10000;
         if (data.content.length === 0) {
             if (activeQuery) showState("검색 결과가 없습니다.", "다른 검색어를 입력하거나 전체 상품을 확인해 주세요. 방금 등록·수정한 상품은 잠시 후 다시 조회해 주세요.", true);
+            else if (stockFilter.value !== "ALL") showState("조건에 맞는 상품이 없습니다.", "재고 보기를 ‘전체 재고’로 바꾸거나 상품의 최신 재고를 확인해 주세요.");
             else showState("등록된 상품이 없습니다.", "상품이 등록되면 이곳에서 확인할 수 있어요.");
             return;
         }
@@ -203,6 +208,14 @@
     refresh.addEventListener("click", () => loadPage(activePage));
     retry.addEventListener("click", () => loadPage(requestedPage));
     pageSize.addEventListener("change", () => loadPage(0));
+    stockFilter.addEventListener("change", () => {
+        if (busy || authRequired) return;
+        activeQuery = "";
+        searchInput.value = "";
+        searchInput.removeAttribute("aria-invalid");
+        searchNotice.hidden = true;
+        loadPage(0);
+    });
     searchForm.addEventListener("submit", event => {
         event.preventDefault();
         if (busy || authRequired) return;
@@ -217,12 +230,14 @@
         searchNotice.hidden = true;
         searchInput.removeAttribute("aria-invalid");
         activeQuery = query;
+        stockFilter.value = "ALL";
         searchInput.value = query;
         loadPage(0);
     });
     document.querySelector("#search-reset").addEventListener("click", () => {
         if (busy || authRequired) return;
         activeQuery = "";
+        stockFilter.value = "ALL";
         searchInput.value = "";
         searchInput.removeAttribute("aria-invalid");
         searchNotice.hidden = true;
@@ -233,8 +248,13 @@
     const initialPage = /^(0|[1-9]\d{0,9})$/.test(rawPage) && Number(rawPage) <= 2147483647 ? Number(rawPage) : 0;
     pageSize.value = ["10", "20", "50"].includes(params.get("size")) ? params.get("size") : "10";
     const query = (params.get("query") || "").trim();
+    const initialStock = params.get("stock") || "ALL";
+    stockFilter.value = !query && stockLabels.has(initialStock) ? initialStock : "ALL";
     searchInput.value = query;
-    if (params.getAll("query").length > 1 || query.length > 100) {
+    if (params.getAll("stock").length > 1 || !stockLabels.has(initialStock)) {
+        showState("재고 조건을 확인해 주세요.", "전체 재고·품절·5개 이하 중 하나를 선택해 주세요.");
+        updateControls();
+    } else if (params.getAll("query").length > 1 || query.length > 100) {
         showState("검색어를 확인해 주세요.", "검색어는 하나만, 100자 이하로 입력해 주세요. 전체 상품으로 돌아갈 수도 있어요.");
         searchInput.setAttribute("aria-invalid", "true");
         updateControls();

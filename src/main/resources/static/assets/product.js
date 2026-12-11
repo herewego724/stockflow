@@ -12,6 +12,8 @@
     const listParams = new URLSearchParams({ page: String(returnPage), size: returnSize });
     const query = (params.get("query") || "").trim();
     if (params.getAll("query").length === 1 && query.length <= 100 && query) listParams.set("query", query);
+    if (!listParams.has("query") && params.getAll("stock").length === 1
+            && ["OUT_OF_STOCK", "LOW_STOCK"].includes(params.get("stock"))) listParams.set("stock", params.get("stock"));
     document.querySelector("#back-to-list").href = `/products.html?${listParams}`;
     const returnDashboard = params.getAll("return").length === 1 && params.get("return") === "dashboard";
     if (returnDashboard) {

@@ -4,6 +4,7 @@ import com.portfolio.stockflow.dashboard.DashboardMetrics;
 import com.portfolio.stockflow.product.domain.Product;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
@@ -13,6 +14,10 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
+
+    Page<Product> findByStockQuantity(int stockQuantity, Pageable pageable);
+
+    Page<Product> findByStockQuantityLessThanEqual(int stockQuantity, Pageable pageable);
 
     @Query("select new com.portfolio.stockflow.dashboard.DashboardMetrics(count(p), "
             + "coalesce(sum(case when p.stockQuantity = 0 then 1L else 0L end), 0L), "

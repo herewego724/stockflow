@@ -424,6 +424,57 @@ class ProductControllerTest {
                 .andExpect(jsonPath("$.status").value(404));
     }
 
+    @ParameterizedTest
+    @CsvSource({"ALL,5", "OUT_OF_STOCK,1", "LOW_STOCK,3"})
+    @WithMockUser(roles = "USER")
+    void filtersTheWholeCatalogByStock(String filter, int expectedCount) throws Exception {
+        for (int stock : new int[]{0, 1, 5, 6, Integer.MAX_VALUE}) {
+            productService.createProduct("재고 " + stock, 1000, stock);
+        }
+
+        mockMvc.perform(get("/api/products").param("stock", filter))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(expectedCount))
+                .andExpect(jsonPath("$.content.length()").value(expectedCount));
+    }
+
+    @Test
+    void paginatesFilteredProductsAndReflectsStockChanges() throws Exception {
+        Product zero = productService.createProduct("품절", 1000, 0);
+        Product one = productService.createProduct("1개", 1000, 1);
+        Product five = productService.createProduct("5개", 1000, 5);
+        productService.createProduct("충분", 1000, 6);
+
+        mockMvc.perform(get("/api/products").param("stock", "LOW_STOCK").param("size", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(3))
+                .andExpect(jsonPath("$.totalPages").value(2))
+                .andExpect(jsonPath("$.content[0].id").value(five.getId()))
+                .andExpect(jsonPath("$.content[1].id").value(one.getId()))
+                .andExpect(jsonPath("$.hasNext").value(true));
+        mockMvc.perform(get("/api/products").param("stock", "LOW_STOCK")
+                        .param("size", "2").param("page", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content.length()").value(1))
+                .andExpect(jsonPath("$.content[0].id").value(zero.getId()));
+
+        productService.increaseStock(zero.getId(), 6);
+        productService.decreaseStock(five.getId(), 5);
+        mockMvc.perform(get("/api/products").param("stock", "OUT_OF_STOCK"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].id").value(five.getId()));
+        mockMvc.perform(get("/api/products").param("stock", "LOW_STOCK"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(2));
+    }
+
+    @Test
+    void rejectsAnUnknownStockFilter() throws Exception {
+        mockMvc.perform(get("/api/products").param("stock", "UNKNOWN"))
+                .andExpect(status().isBadRequest());
+    }
+
     private void assertMovementCount(long productId, int expectedCount)
             throws Exception {
         mockMvc.perform(get(

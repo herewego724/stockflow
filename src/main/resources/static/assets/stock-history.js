@@ -11,6 +11,7 @@
     const retry = document.querySelector("#history-retry");
     const size = document.querySelector("#history-size");
     const count = document.querySelector("#history-count");
+    const exportButton = document.querySelector("#history-export");
     const numbers = new Intl.NumberFormat("ko-KR");
     const dates = new Intl.DateTimeFormat("ko-KR", {
         timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
@@ -29,6 +30,7 @@
     let totalPages = 0;
     let generation = 0;
     let controller = null;
+    let exportRows = [];
 
     class HttpFailure extends Error {
         constructor(status) { super("Request failed"); this.status = status; }
@@ -40,6 +42,7 @@
         retry.disabled = busy;
         previous.disabled = busy || !loaded || activePage === 0;
         next.disabled = busy || !loaded || activePage + 1 >= totalPages;
+        exportButton.disabled = busy || !loaded || !productId || exportRows.length === 0;
     }
 
     function showState(heading, description, canRetry = false) {
@@ -51,6 +54,7 @@
         document.querySelector("#history-state-description").textContent = description;
         retry.hidden = !canRetry;
         loaded = false;
+        exportRows = [];
     }
 
     function clearHistory() {
@@ -58,6 +62,7 @@
         controller?.abort();
         controller = null;
         productId = null;
+        exportRows = [];
         busy = false;
         loaded = false;
         activePage = 0;
@@ -88,6 +93,7 @@
             return;
         }
         const fragment = document.createDocumentFragment();
+        const csvRows = [];
         for (const movement of data.content) {
             const type = types.get(movement.type);
             const date = new Date(movement.createdAt);
@@ -95,6 +101,8 @@
                 throw new Error("Invalid stock movement");
             }
             const tr = document.createElement("tr");
+            csvRows.push([`#${movement.id}`, `#${productId}`, dates.format(date), type.label,
+                String(movement.quantity), String(movement.beforeQuantity), String(movement.afterQuantity)]);
             const dateCell = cell("기록 일시", "");
             const time = document.createElement("time");
             time.dateTime = date.toISOString();
@@ -112,6 +120,7 @@
             fragment.append(tr);
         }
         rows.replaceChildren(fragment);
+        exportRows = csvRows;
         state.hidden = true;
         table.hidden = false;
         pagination.hidden = false;
@@ -194,4 +203,19 @@
     next.addEventListener("click", () => loadPage(activePage + 1));
     retry.addEventListener("click", () => loadPage(requestedPage));
     size.addEventListener("change", () => loadPage(0));
+    exportButton.addEventListener("click", () => {
+        if (busy || !loaded || !productId || exportRows.length === 0) return;
+        const heading = ["기록 번호", "상품 번호", "기록 일시 (한국 시간)", "구분", "처리 수량", "변경 전 재고", "변경 후 재고"];
+        const csv = "\uFEFF" + [heading, ...exportRows]
+            .map(row => row.map(value => `"${value.replaceAll('"', '""')}"`).join(","))
+            .join("\r\n") + "\r\n";
+        const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `stockflow-history-${productId}-page-${activePage + 1}.csv`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
 })();
