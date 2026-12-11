@@ -1,0 +1,12 @@
+# This Dockerfile-specific context excludes local secrets, databases and artifacts.
+**
+!Dockerfile.render
+!gradlew
+!build.gradle
+!settings.gradle
+!gradle/
+!gradle/wrapper/
+!gradle/wrapper/**
+!src/
+!src/main/
+!src/main/**

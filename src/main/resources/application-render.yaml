@@ -1,0 +1,17 @@
+# Activate together with prod: SPRING_PROFILES_ACTIVE=prod,render
+spring:
+  datasource:
+    url: jdbc:postgresql://${STOCKFLOW_DB_HOST}:${STOCKFLOW_DB_PORT:5432}/${STOCKFLOW_DB_NAME}?sslmode=require
+    username: ${STOCKFLOW_DB_USER}
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+      connection-timeout: 10000
+  elasticsearch:
+    uris: ${STOCKFLOW_ELASTIC_URI}
+    connection-timeout: 5s
+    socket-timeout: 10s
+
+server:
+  address: 0.0.0.0
+  port: ${PORT:10000}

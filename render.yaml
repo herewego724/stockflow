@@ -1,0 +1,52 @@
+# Configuration only. Importing this Blueprint in Render creates services.
+services:
+  - type: web
+    name: stockflow
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/ready
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod,render
+      - key: PORT
+        value: "10000"
+      - key: STOCKFLOW_DB_HOST
+        fromDatabase:
+          name: stockflow-db
+          property: host
+      - key: STOCKFLOW_DB_PORT
+        fromDatabase:
+          name: stockflow-db
+          property: port
+      - key: STOCKFLOW_DB_NAME
+        fromDatabase:
+          name: stockflow-db
+          property: database
+      - key: STOCKFLOW_DB_USER
+        fromDatabase:
+          name: stockflow-db
+          property: user
+      - key: STOCKFLOW_DB_PASSWORD
+        fromDatabase:
+          name: stockflow-db
+          property: password
+      - key: STOCKFLOW_ELASTIC_URI
+        sync: false
+      - key: STOCKFLOW_ELASTIC_PASSWORD
+        sync: false
+      - key: STOCKFLOW_BOOTSTRAP_ADMIN_ENABLED
+        value: "false"
+
+databases:
+  - name: stockflow-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "17"
+    databaseName: stockflow
+    user: stockflow
+    ipAllowList: []

@@ -87,6 +87,8 @@ Docker Desktop이 실행된 상태에서 전체 검사를 실행합니다. 통�
 
 ## 문서
 
+- [최종 포트폴리오의 전체 범위와 완료 기준](docs/portfolio-finalization.md)
+- [카드 없는 무료 외부 배포 설정](docs/render-deployment.md)
 - [IntelliJ 로컬 평가와 시연 순서](docs/local-demo.md)
 - [재고 보기와 이력 CSV 사용·검증 방법](docs/stock-filter-and-csv.md)
 - [입출고 이력의 기간·구분 조회](docs/history-filters.md)
