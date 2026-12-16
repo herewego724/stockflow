@@ -1,6 +1,14 @@
 # StockFlow
 
-Java와 Spring Boot로 만든 재고 관리 웹 애플리케이션입니다. 상품 등록·수정, 입고·출고, 변경 이력, 상품명 검색과 재고 대시보드를 제공합니다. **IntelliJ에서 앱을 실행하고 `http://localhost:8080`에 접속**해 확인할 수 있습니다. 수업 시연과 제출을 위한 [무료 외부 운영 계획](docs/free-class-demo-plan.md)도 별도로 준비하고 있습니다. 외부 무료 서비스는 아직 배포하지 않았습니다.
+Java와 Spring Boot로 만든 재고 관리 웹 애플리케이션입니다. 상품 등록·수정, 입고·출고, 변경 이력, 상품명 검색과 재고 대시보드를 제공합니다. **IntelliJ 로컬 실행**과 **별도 클라우드의 공개 HTTPS 실행**을 지원합니다.
+
+## 외부 홈페이지
+
+[StockFlow 홈페이지 열기](https://stockflow-jycj.onrender.com/)
+
+2026-12-16 Render Free 웹 앱·Free PostgreSQL·Elastic Cloud Hosted 체험으로 배포했습니다. 사용자 PC에서 서버를 실행하거나 터널을 유지할 필요가 없습니다. 공개 HTTPS에서 회원가입·세션·권한·DB 조회·검색 연결 등 **23항목을 통과**했고 로그인 화면을 브라우저로 확인했습니다. 현재 외부 DB에는 검사용 일반 회원 1개만 있으며 상품·이력은 비어 있습니다. 관리자 초기 설정·시연 데이터·외부 전체 업무 흐름 검증은 다음 단계입니다.
+
+Free 웹 앱은 15분 미접속 시 절전하며 다음 접속 때 기동을 기다릴 수 있습니다. 제출 운영 목표는 **2026-12-26까지**이며 영구 운영 주소를 보장하지 않습니다. Render DB 콘솔 만료일은 2027-01-15, Elastic 체험은 생성일에 14일 남음으로 확인했습니다. [배포·검증 기록](docs/render-deployment.md)과 [무료 운영 조건](docs/free-class-demo-plan.md)을 참고합니다.
 
 ## 주요 기능
 
@@ -21,10 +29,10 @@ Java와 Spring Boot로 만든 재고 관리 웹 애플리케이션입니다. 상
 | 서버 | Java 21, Spring Boot 4.1.2, Spring MVC, Bean Validation |
 | 인증 | Spring Security, 세션 로그인, 역할 검사, CSRF |
 | 데이터 | Spring Data JPA, PostgreSQL 17 |
-| 검색 | Elasticsearch 9.4.8, 상품명 접두어·다중 단어 검색 |
+| 검색 | 로컬 Elasticsearch 9.4.8 / 외부 Hosted 9.5.8, 상품명 접두어·다중 단어 검색 |
 | 화면 | HTML, CSS, JavaScript, Fetch API |
 | 실행·검증 | Gradle Wrapper, Docker Compose, JUnit, Testcontainers |
-| 배포 구성 | Caddy, Flyway, 별도 발표용 Docker 환경 |
+| 배포 구성 | Render Free, Elastic Cloud Hosted 체험, Docker, Flyway / 기존 로컬 발표용 Caddy 구성 |
 
 ## 로컬 실행
 
@@ -89,6 +97,7 @@ Docker Desktop이 실행된 상태에서 전체 검사를 실행합니다. 통�
 
 - [최종 포트폴리오의 전체 범위와 완료 기준](docs/portfolio-finalization.md)
 - [카드 없는 무료 외부 배포 설정](docs/render-deployment.md)
+- [Elastic Hosted 생성과 원격 검색 검증](docs/elastic-cloud-deployment.md)
 - [IntelliJ 로컬 평가와 시연 순서](docs/local-demo.md)
 - [재고 보기와 이력 CSV 사용·검증 방법](docs/stock-filter-and-csv.md)
 - [입출고 이력의 기간·구분 조회](docs/history-filters.md)
