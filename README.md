@@ -6,7 +6,7 @@ Java와 Spring Boot로 만든 재고 관리 웹 애플리케이션입니다. 상
 
 [StockFlow 홈페이지 열기](https://stockflow-jycj.onrender.com/)
 
-2026-12-16 Render Free 웹 앱·Free PostgreSQL·Elastic Cloud Hosted 체험으로 배포했습니다. 사용자 PC에서 서버를 실행하거나 터널을 유지할 필요가 없습니다. 공개 HTTPS에서 회원가입·세션·권한·DB 조회·검색 연결 등 **23항목을 통과**했고 로그인 화면을 브라우저로 확인했습니다. 현재 외부 DB에는 검사용 일반 회원 1개만 있으며 상품·이력은 비어 있습니다. 관리자 초기 설정·시연 데이터·외부 전체 업무 흐름 검증은 다음 단계입니다.
+2026-12-16 Render Free 웹 앱·Free PostgreSQL·Elastic Cloud Hosted 체험으로 배포했습니다. 사용자 PC에서 서버를 실행하거나 터널을 유지할 필요가 없습니다. 초기 연결 검사 23항목에 이어, **관리자·시연 데이터·업무 API 75항목, CSV 대조 22항목, 재배포 후 14항목을 각각 통과**했습니다. 외부에는 상품 15개·이력 31건·총 재고 253개가 준비돼 있으며 초기 관리자 생성 설정도 정리했습니다. [외부 시연 순서와 상세 결과](docs/external-demo.md)를 참고합니다. 기존 IntelliJ 로컬 구현과 데이터는 이번 외부 준비 작업에서 변경하지 않았습니다.
 
 Free 웹 앱은 15분 미접속 시 절전하며 다음 접속 때 기동을 기다릴 수 있습니다. 제출 운영 목표는 **2026-12-26까지**이며 영구 운영 주소를 보장하지 않습니다. Render DB 콘솔 만료일은 2027-01-15, Elastic 체험은 생성일에 14일 남음으로 확인했습니다. [배포·검증 기록](docs/render-deployment.md)과 [무료 운영 조건](docs/free-class-demo-plan.md)을 참고합니다.
 
@@ -98,6 +98,7 @@ Docker Desktop이 실행된 상태에서 전체 검사를 실행합니다. 통�
 - [최종 포트폴리오의 전체 범위와 완료 기준](docs/portfolio-finalization.md)
 - [카드 없는 무료 외부 배포 설정](docs/render-deployment.md)
 - [Elastic Hosted 생성과 원격 검색 검증](docs/elastic-cloud-deployment.md)
+- [외부 시연 데이터·시연 순서·CSV 대조와 재배포 검증](docs/external-demo.md)
 - [IntelliJ 로컬 평가와 시연 순서](docs/local-demo.md)
 - [재고 보기와 이력 CSV 사용·검증 방법](docs/stock-filter-and-csv.md)
 - [입출고 이력의 기간·구분 조회](docs/history-filters.md)

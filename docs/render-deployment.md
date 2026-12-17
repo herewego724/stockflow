@@ -2,7 +2,7 @@
 
 ## 현재 진행 범위
 
-1차 파트의 제한 환경 실행 검증에 이어, 2026-12-16 **Render Free 웹 앱을 배포**했습니다. [공개 홈페이지](https://stockflow-jycj.onrender.com/)와 Render Live 상태를 확인했고 외부 HTTPS 검사 23항목을 통과했습니다. DB는 Available이며 외부 직접 접속은 차단했습니다. Elastic Hosted `stockflow-search`(9.5.8, Singapore)는 Healthy입니다. [검색 서버 단독 검증 결과](elastic-cloud-deployment.md)와 아래 전체 앱 연결 검사 범위를 구분합니다. 관리자·시연 데이터와 외부 전체 업무 흐름 검증은 아직 남아 있습니다.
+1차 파트의 제한 환경 실행 검증에 이어, 2026-12-16 **Render Free 웹 앱을 배포**했습니다. [공개 홈페이지](https://stockflow-jycj.onrender.com/)와 Render Live 상태를 확인했고 초기 외부 HTTPS 검사 23항목을 통과했습니다. 이후 관리자·시연 상품 15개·이력 31건을 준비해 업무 API 75항목·CSV 대조 22항목·초기 설정 제거 후 재배포 14항목을 각각 통과했습니다. [최신 외부 시연 기록](external-demo.md)을 참고합니다. DB 외부 직접 접속은 차단했고 Elastic Hosted는 9.5.8, Singapore입니다.
 
 외부 운영 목표 기간은 2026-12-18~2026-12-26입니다. 무료 서비스의 생성·체험 시작일은 실제 배포 시 결정하고, 시연 전 사전 검증을 마칩니다. 전체 일정과 제약은 [무료 운영 계획](free-class-demo-plan.md)을 참고합니다.
 
@@ -87,7 +87,7 @@ Render 무료 웹은 미접속 시 절전 상태가 됩니다. 시연 전에 미
 | 실제 데이터 연결 | PostgreSQL 상품 필터·대시보드의 초기 0건 일치, Spring에서 Elastic Hosted로 검색 요청 성공과 0건 응답 |
 | 경계·종료 | 잘못된 페이지·빈 검색어 400, 로그아웃 204, 로그아웃 후 401 |
 
-새 외부 환경에 일반 회원 `render-viewer@example.com`을 만들었으며 비밀번호는 로컬의 Git 제외 파일 `deploy/.env.render-accounts`에만 보관합니다. 상품·재고 이력은 아직 0건입니다. 관리자 상품 등록·입출고·조건별 이력·CSV·Outbox 반영은 다음 데이터 준비 단계의 검사입니다. 빈 검색 결과만으로 실제 상품 검색 전체가 검증됐다고 기록하지 않습니다.
+이 첫 연결 검사 시점에는 일반 회원 `render-viewer@example.com`만 만들었고 상품·이력은 0건이었습니다. 이때의 빈 검색 결과만으로 실제 상품 검색 전체를 검증했다고 기록하지 않습니다. 이후 관리자 상품 등록·입출고·조건별 이력·CSV·Outbox 반영은 [별도 데이터 준비·검증](external-demo.md)에서 확인했습니다.
 
 상세 결과는 Git 제외 경로 `build/render-live-check/result.json`에 있습니다. Java 전체 테스트 265건, 검색 서버 단독 검사 14항목과 합산하지 않습니다. 애플리케이션 코드를 수정하지 않았으므로 이 배포 확인을 이유로 기존 Java 테스트를 반복 실행하지 않았습니다.
 
